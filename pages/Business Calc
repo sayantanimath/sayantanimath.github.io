@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATH 1690, Spring 2027 | Sayantani Bhattacharya</title>
+	 <link rel="icon" href="/IMG_1657.png" type="image/png">
+    <script>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- Design overrides (same as index.html) -->
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #ffffff;
+            --accent: #17375E;
+            --accent-dark: #0B1F3A;
+            --text: #1A1A1A;
+            --muted: #4A5568;
+            --rule: #D9DEE5;
+            --link-line: rgba(23, 55, 94, 0.35);
+        }
+        /* Dark mode: follows the device setting unless the visitor picked Light or Dark */
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0F1620;
+                --accent: #8FB4E8;
+                --accent-dark: #BBD3F5;
+                --text: #E4E8EE;
+                --muted: #9AA5B4;
+                --rule: #2A3441;
+                --link-line: rgba(143, 180, 232, 0.4);
+            }
+        }
+        :root[data-theme="light"] { color-scheme: light; }
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --bg: #0F1620;
+            --accent: #8FB4E8;
+            --accent-dark: #BBD3F5;
+            --text: #E4E8EE;
+            --muted: #9AA5B4;
+            --rule: #2A3441;
+            --link-line: rgba(143, 180, 232, 0.4);
+        }
+        /* Theme switch button, upper right corner */
+        .theme-corner {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            z-index: 10;
+        }
+        .theme-toggle {
+            all: unset;
+            box-sizing: border-box;
+            display: block !important;
+            width: 24px !important;
+            height: 24px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+            background: none !important;
+            line-height: 0 !important;
+            cursor: pointer;
+            color: var(--accent);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .theme-toggle:hover { opacity: 0.75; }
+        .theme-toggle svg { width: 24px; height: 24px; display: block; }
+        html, body {
+            background: var(--bg) !important;
+            background-image: none !important;
+        }
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 18px;
+            line-height: 1.65;
+            color: var(--text);
+            margin: 0;
+        }
+        .main-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px 48px;
+            background: var(--bg) !important;
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            background: var(--bg) !important;
+            background-image: none !important;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 24px;
+            padding: 20px 0 14px;
+            margin: 0;
+            border-bottom: 1px solid var(--rule);
+        }
+        header > a { display: none; }
+
+        nav {
+            order: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 28px;
+            background: none !important;
+        }
+        nav a,
+        nav a:visited {
+            text-decoration: none;
+            color: var(--accent) !important;
+        }
+        .navcloud {
+            background: none !important;
+            box-shadow: none !important;
+            border-radius: 0;
+            padding: 6px 0;
+            font-size: 17px;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+        }
+        nav a:hover .navcloud { border-bottom-color: var(--accent); }
+
+        .header-icons { order: 2; background: none !important; }
+        .social {
+            display: flex;
+            gap: 16px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .social li { margin: 0; padding: 0; }
+        .icon-small { width: 24px; height: 24px; display: block; }
+        .social a:hover { opacity: 0.75; }
+
+        /* Notes content */
+        .notes {
+            padding: 64px 0 0;
+        }
+        .notes .updated {
+            margin: 0 0 32px;
+            color: var(--muted);
+        }
+        .notes h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2.4rem;
+            line-height: 1.2;
+            font-weight: 500;
+            color: var(--accent);
+            text-align: left;
+            margin: 0 0 24px;
+        }
+        .notes h1.next { margin-top: 40px; }
+        .notes hr.section-divider {
+            border: 0;
+            border-top: 1px solid var(--rule);
+            height: 0;
+            width: 100% !important;
+            max-width: none !important;
+            margin: 40px 0 0 !important;
+            padding: 0;
+            background: none !important;
+        }
+        .notes h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.4rem;
+            line-height: 1.25;
+            font-weight: 500;
+            color: var(--accent) !important;
+            margin: 0 0 12px;
+        }
+        .notes ul + h2 { margin-top: 32px; }
+        .notes hr.top-divider { margin: 0 !important; }
+        .notes ul {
+            margin: 0;
+            padding-left: 22px;
+        }
+        .notes li {
+            margin: 0 0 10px;
+        }
+        .notes a {
+            color: var(--accent);
+            font-weight: 500;
+            text-decoration: underline;
+            text-decoration-color: var(--link-line);
+            text-underline-offset: 3px;
+        }
+        .notes a:hover {
+            color: var(--accent-dark);
+            text-decoration-color: var(--accent-dark);
+        }
+
+        /* MATH 1690 page */
+        .notes h2 { font-size: 1.7rem; margin: 0 0 14px; }
+        .notes h3 { font-size: 1.2rem; font-weight: 600; color: var(--accent) !important; margin: 24px 0 6px; }
+        .notes h4 { font-size: 1.05rem; font-weight: 600; margin: 18px 0 6px; }
+        .notes section { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 36px; }
+        .notes p { margin: 0 0 14px; max-width: 46em; }
+        .notes ol { margin: 0; padding-left: 26px; }
+        .notes .back { margin: 0 0 20px; }
+        .notes .lead { color: var(--muted); font-size: 1.1rem; }
+        .notes table { border-collapse: collapse; width: 100%; margin: 8px 0 14px; }
+        .notes caption { text-align: left; color: var(--muted); padding: 0 0 8px; }
+        .notes th, .notes td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); color: var(--text); background: none; }
+        .notes thead th { color: var(--accent); border-bottom: 2px solid var(--accent); }
+        .notes a:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--accent) !important; outline-offset: 3px; }
+
+        @media (max-width: 720px) {
+            body { font-size: 17px; }
+            header { flex-direction: column; align-items: flex-start; }
+            .header-icons { order: 0; }
+            .notes { padding-top: 60px; }
+            .notes h1 { font-size: 2rem; }
+            .notes h2 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="main-content">
+  <div class="theme-corner">
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme"></button>
+  </div>
+
+
+  <main class="notes">
+
+    <p class="back"><a href="/index.html#teaching">Back to Teaching</a></p>
+
+    <h1>MATH 1690: Calculus with Business Applications II</h1>
+    <p class="lead">Auburn University, Spring 2027. Instructor of Record: Sayantani Bhattacharya.</p>
+    <p>This page documents how I plan and teach the course. I add lectures and short notes as the semester goes on. Enrolled students should use Canvas for due dates, homework, and announcements.</p>
+
+    <section>
+      <h2>About the Course</h2>
+      <p>This is the second course in Auburn's business calculus sequence. It covers techniques of integration, probability and calculus, functions of several variables, and series and Taylor polynomials.</p>
+      <table>
+        <caption>Course information from the Spring 2027 syllabus</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Details</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Course</th><td>MATH 1690, Calculus with Business Applications II</td></tr>
+          <tr><th scope="row">Prerequisite</th><td>MATH 1680 or MATH 1610</td></tr>
+          <tr><th scope="row">Meetings</th><td>Monday, Wednesday, and Friday, 50 minutes, in person</td></tr>
+          <tr><th scope="row">Textbook</th><td>Larson, <em>Calculus: An Applied Approach</em>, 10th edition</td></tr>
+          <tr><th scope="row">Platforms</th><td>Canvas for materials and activities, WebAssign for weekly homework, Gradescope for tests</td></tr>
+          <tr><th scope="row">Grading</th><td>Three in-person tests 57%, in-person final exam 30%, WebAssign homework 10%, end-of-semester project and Poster Day 3%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>How a Class Works</h2>
+      <p>Most 50-minute classes follow the same five steps:</p>
+      <ol>
+        <li><strong>Flashcard warm-up (5 minutes):</strong> groups quiz each other.</li>
+        <li><strong>Mini-lesson (20 minutes):</strong> one key idea, a worked example, and common mistakes.</li>
+        <li><strong>Group work (15 minutes):</strong> students start alone, compare with a partner, then solve a harder problem as a whole group.</li>
+        <li><strong>Share out (5 minutes):</strong> a group presents, and others ask questions or offer another approach.</li>
+        <li><strong>Exit ticket (5 minutes):</strong> each student writes a real-world problem that uses the day's idea.</li>
+      </ol>
+    </section>
+
+    <!--<section>
+      <h2>Group Work Strategy</h2>
+      <ol>
+        <li><strong>Start alone.</strong> Everyone tries the problem quietly, so each person has something to share.</li>
+        <li><strong>Compare with a partner.</strong> Pairs settle one specific question, such as "Did we choose the same method? If not, whose is easier?"</li>
+        <li><strong>Work as a whole group.</strong> The group takes on a harder problem together. Before moving on, members check in with each other: "Does this step make sense to everyone?" If not, someone explains it another way. One person writes, one checks against the notes, and one explains.</li>
+      </ol>
+      <h3>What I keep in mind</h3>
+      <ul>
+        <li><strong>Light roles.</strong> I form the groups, and the jobs rotate each week, so no one is always the writer or the speaker.</li>
+        <li><strong>A small, clear expectation.</strong> Each student compares one answer with one person in every class.</li>
+        <li><strong>No surprise spotlight.</strong> Groups volunteer to share, or they share their written work.</li>
+        <li><strong>Student feedback.</strong> I ask students what to keep, stop, or change about group work, and then adjust.</li>
+      </ul>
+    </section>-->
+
+    <section>
+      <h2>Course Outline</h2>
+      <table>
+        <caption>Topics in the order we cover them</caption>
+        <thead><tr><th scope="col">Chapter</th><th scope="col">Sections</th><th scope="col">A question we can answer</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Techniques of Integration</th><td>6.1, 6.2, 6.4</td><td>What is a stream of future income worth today?</td></tr>
+          <tr><th scope="row">Probability and Calculus</th><td>9.1 to 9.3</td><td>How much should a business expect to sell, and how uncertain is that?</td></tr>
+          <tr><th scope="row">Functions of Several Variables</th><td>7.3 to 7.6, 7.8, 7.9</td><td>How should a firm split a fixed budget?</td></tr>
+          <tr><th scope="row">Series and Taylor Polynomials</th><td>10.1 to 10.5</td><td>When does an endless list of payments have a finite total?</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Lectures</h2>
+      <p>Each lecture has a goal, a key idea, a worked example, practice, common mistakes, and a short guide for choosing a method. The PDFs are tagged for screen readers.</p>
+      <table>
+        <caption>Lecture materials</caption>
+        <thead><tr><th scope="col">Section</th><th scope="col">Topic</th><th scope="col">Materials</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">6.1</th><td>Integration by Parts</td><td><a href="/pages/math1690/6.1-integration-by-parts-lecture.pdf">6.1 lecture (PDF)</a></td></tr>
+          <!-- TO ADD A LECTURE: copy the line above, paste it here, then change the section, topic, file name, and link text. -->
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Teaching Strategy</h2>
+      <ul>
+        <li><strong>Materials come first.</strong> Lectures, worked-out examples, and group worksheets are posted before class. Solutions are posted after class.</li>
+        <li><strong>Participation counts.</strong> Students can earn up to 2 bonus points by asking questions, explaining a classmate's solution, presenting group work, and using office hours.</li>
+        <li><strong>Students design their own problem.</strong> Groups of 3 or 4 create a real-world problem, solve it, revise it with my feedback, and present it on Poster Day.</li>
+        <li><strong>AI has a clear role.</strong> Students may use AI to study, quiz themselves, and frame exit tickets. It is not allowed on tests, and AI-written work cannot be submitted as their own.</li>
+      </ul>
+     <!-- <h3>Weekly reflections</h3>
+      <p>Each week I will write a short note about one thing I noticed and what I will do next. The first note will follow the first week of class.</p>
+      <!-- TO ADD A NOTE: copy the lines below out of this comment. Put the newest week first. Never include names, grades, or details that could identify a student.
+      <h4>Week 1: [topic]</h4>
+      <p><strong>What I tried:</strong> [one activity or explanation]</p>
+      <p><strong>What I noticed:</strong> [what students did or asked]</p>
+      <p><strong>What I will change:</strong> [one specific thing]</p>
+      -->
+    </section>
+
+    <!-- APRIL: add a "Student Project and Poster Day" section here. Post student work only with written permission. -->
+
+  </main>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('theme-toggle');
+  var root = document.documentElement;
+  var order = ['auto', 'light', 'dark'];
+  var labels = { auto: 'Theme: match device (click to change)', light: 'Theme: light (click to change)', dark: 'Theme: dark (click to change)' };
+  var icons = {
+    auto: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
+    light: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g></svg>',
+    dark: '<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>'
+  };
+
+  function current() {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    return (t === 'light' || t === 'dark') ? t : 'auto';
+  }
+  function apply(mode) {
+    if (mode === 'auto') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', mode);
+    btn.innerHTML = icons[mode];
+    btn.title = labels[mode];
+    btn.setAttribute('aria-label', labels[mode]);
+  }
+  btn.addEventListener('click', function () {
+    var next = order[(order.indexOf(current()) + 1) % order.length];
+    try {
+      if (next === 'auto') localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
+    } catch (e) {}
+    apply(next);
+  });
+  apply(current());
+})();
+</script>
+</body>
+</html>
